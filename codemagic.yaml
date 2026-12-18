@@ -5,6 +5,9 @@ workflows:
     max_build_duration: 60
     environment:
       xcode: latest
+      vars:
+        QUARKBOX_VERSION: "2.1.0"
+        MARKETING_VERSION: "2.1.0"
     scripts:
       - name: Install XcodeGen
         script: brew install xcodegen
