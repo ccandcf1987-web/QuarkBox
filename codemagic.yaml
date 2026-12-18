@@ -25,6 +25,7 @@ workflows:
           cd ios
           sed -i '' '/-arch arm64/d' build-ios.sh
           chmod +x build-ios.sh
-          ./build-ios.sh > /tmp/build.log 2>&1; code=$?; grep -E "error:" /tmp/build.log | head -20; tail -5 /tmp/build.log; exit $code
+          ./build-ios.sh
+          cd build && zip -r QuarkBox-IPA.zip *.ipa
     artifacts:
-      - ios/build/*.ipa
+      - ios/build/QuarkBox-IPA.zip
