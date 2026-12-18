@@ -1,0 +1,20 @@
+name: Build QuarkBox iOS IPA
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Build unsigned IPA
+        run: |
+          cd ios
+          chmod +x build-ios.sh
+          ./build-ios.sh
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: QuarkBox-iOS-IPA
+          path: ios/build/*.ipa
