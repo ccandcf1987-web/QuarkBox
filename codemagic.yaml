@@ -1,0 +1,17 @@
+workflows:
+  quarkbox-ios:
+    name: QuarkBox iOS unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: brew install xcodegen
+      - name: Build unsigned IPA
+        script: |
+          cd ios
+          chmod +x build-ios.sh
+          ./build-ios.sh
+    artifacts:
+      - ios/build/*.ipa
