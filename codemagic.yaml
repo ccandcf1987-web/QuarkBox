@@ -13,6 +13,7 @@ workflows:
         script: brew install xcodegen
       - name: Build unsigned IPA
         script: |
+          sed -i '' 's/!localPath.isEmpty/!localPath.path.isEmpty/; s/URL(fileURLWithPath: localPath)/localPath/' ../apple-core/Sources/QuarkBoxCore/LibrarySyncService.swift
           cd ios
           sed -i '' '/-arch arm64/d' build-ios.sh
           chmod +x build-ios.sh
