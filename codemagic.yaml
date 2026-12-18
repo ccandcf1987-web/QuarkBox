@@ -14,6 +14,14 @@ workflows:
       - name: Build unsigned IPA
         script: |
           sed -i '' 's/!localPath.isEmpty/!localPath.path.isEmpty/; s/URL(fileURLWithPath: localPath)/localPath/' apple-core/Sources/QuarkBoxCore/LibrarySyncService.swift
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('ios/Sources/App/PlayerViewIOS.swift')
+          s=p.read_text()
+          s=s.replace('let refreshCb: (@Sendable () async -> String?)? = (!fidSnap.isEmpty || !pcSnap.isEmpty) ? {','let refreshCb: (@Sendable () async -> String?)? = (!fidSnap.isEmpty || !pcSnap.isEmpty) ? ({')
+          s=s.replace('        } : nil','        } as (@Sendable () async -> String?)) : nil',1)
+          p.write_text(s)
+          PY
           cd ios
           sed -i '' '/-arch arm64/d' build-ios.sh
           chmod +x build-ios.sh
